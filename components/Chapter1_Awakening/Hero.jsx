@@ -37,7 +37,6 @@ export default function Hero() {
   useEffect(() => {
     if (audioRef.current) {
       if (isAudioPlaying) {
-        audioRef.current.currentTime = 1730;
         audioRef.current.play().catch(e => {
           console.log("Autoplay blocked by browser. Awaiting interaction...");
         });
@@ -267,7 +266,7 @@ export default function Hero() {
       {/* Native HTML5 Audio Player */}
       <audio 
         ref={audioRef}
-        src="/chant.mp3#t=1730" 
+        src="/chant.mp3" 
         loop 
         preload="auto"
       />
