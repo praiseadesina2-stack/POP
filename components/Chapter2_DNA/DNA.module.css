@@ -1,0 +1,197 @@
+.dna {
+  background: linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 50%, var(--bg-void) 100%);
+}
+
+.header {
+  max-width: 720px;
+  margin-bottom: 5rem;
+}
+
+.title {
+  margin-bottom: 0;
+  background: linear-gradient(135deg, var(--white-pure), var(--white-muted));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.narrative {
+  max-width: 640px;
+  margin-top: 1.5rem;
+}
+
+/* Stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 6rem;
+}
+
+.statCard {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  backdrop-filter: var(--blur-sm);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: statReveal 0.6s ease var(--delay) both;
+}
+
+.statCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 166, 35, 0.3);
+  box-shadow: 0 20px 60px rgba(245, 166, 35, 0.08);
+}
+
+.statNumber {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-bright), var(--ember));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-muted);
+  font-weight: 600;
+}
+
+@keyframes statReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Timeline */
+.timelineWrap {
+  margin-top: 2rem;
+}
+
+.timelineLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-muted);
+}
+
+.dragHint {
+  color: var(--gold-fire);
+  font-weight: 600;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.timeline {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 1rem clamp(1.5rem, 5vw, 5rem) 3rem;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  user-select: none;
+}
+
+.timeline::-webkit-scrollbar { display: none; }
+.timeline:active { cursor: grabbing; }
+
+.timelineCard {
+  flex: 0 0 340px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: none;
+}
+
+.timeline:not(:active) .timelineCard { pointer-events: auto; }
+
+.timelineCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 166, 35, 0.2);
+}
+
+.cardImgWrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.cardImgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,24,0.8) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.cardYear {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  background: rgba(245, 166, 35, 0.15);
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  color: var(--gold-fire);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.cardBody {
+  padding: 1.5rem;
+  position: relative;
+}
+
+.cardDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-fire);
+  box-shadow: 0 0 12px var(--gold-fire);
+  margin-bottom: 0.75rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white-pure);
+  margin-bottom: 0.5rem;
+}
+
+.cardCaption {
+  font-size: 0.85rem;
+  color: var(--white-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .timelineCard { flex: 0 0 280px; }
+}
+
+@media (max-width: 500px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .statCard { padding: 1.5rem 1rem; }
+}

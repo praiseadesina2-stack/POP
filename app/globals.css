@@ -1,40 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-void: #000000;
+  --bg-deep: #050505;
+  --bg-card: #111111;
+  --gold-fire: #f5a623;
+  --gold-bright: #ffd166;
+  --ember: #e8431a;
+  --ember-deep: #b83010;
+  --white-pure: #ffffff;
+  --white-muted: rgba(255, 255, 255, 0.65);
+  --white-dim: rgba(255, 255, 255, 0.25);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glow-gold: 0 0 40px rgba(245, 166, 35, 0.4), 0 0 80px rgba(245, 166, 35, 0.15);
+  --glow-ember: 0 0 40px rgba(232, 67, 26, 0.5);
+  --blur-sm: blur(8px);
+  --blur-md: blur(16px);
+  --blur-lg: blur(24px);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --nav-height: 72px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
+  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-void);
+  color: var(--white-pure);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+img, video {
+  max-width: 100%;
+  display: block;
 }
 
 a {
@@ -42,8 +56,149 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--ember); border-radius: 2px; }
+
+/* ─── Typography Scale ──────────────────────────────────── */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.text-hero {
+  font-size: clamp(2.5rem, 6vw, 7rem);
+}
+
+.text-chapter {
+  font-size: clamp(1.8rem, 4vw, 4rem);
+}
+
+.text-sub {
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  font-weight: 300;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+/* ─── Gradient Text ─────────────────────────────────────── */
+.gradient-fire {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-fire) 40%, var(--ember) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass Cards ───────────────────────────────────────── */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+}
+
+/* ─── Section Layout ────────────────────────────────────── */
+.section-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+}
+
+.chapter {
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── CTA Button ────────────────────────────────────────── */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--gold-fire), var(--ember));
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 60px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--glow-gold);
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.btn-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-fire));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.btn-cta:hover { transform: translateY(-2px) scale(1.03); }
+.btn-cta:hover::before { opacity: 1; }
+.btn-cta span { position: relative; z-index: 1; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 30px rgba(245, 166, 35, 0.4), 0 0 60px rgba(245, 166, 35, 0.15); }
+  50% { box-shadow: 0 0 50px rgba(245, 166, 35, 0.7), 0 0 100px rgba(245, 166, 35, 0.3); }
+}
+
+/* ─── Section Label ─────────────────────────────────────── */
+.chapter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-fire);
+  margin-bottom: 1.5rem;
+}
+
+.chapter-label::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold-fire);
+}
+
+/* ─── Fire Divider ──────────────────────────────────────── */
+.fire-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-fire), var(--ember));
+  border-radius: 2px;
+  margin: 1.5rem 0;
+}
+
+/* ─── Noise Texture Overlay ─────────────────────────────── */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .chapter { padding: 80px 0; }
+  .btn-cta { padding: 14px 28px; font-size: 0.9rem; }
 }

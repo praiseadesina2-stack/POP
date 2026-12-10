@@ -1,0 +1,304 @@
+.media {
+  background: linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 30%, var(--bg-void) 100%);
+}
+
+.title { line-height: 1.05; margin-bottom: 0; }
+
+.subSection {
+  margin-top: 5rem;
+}
+
+.subHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.subTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--white-pure);
+}
+
+.channelLink {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-fire);
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+}
+.channelLink:hover { opacity: 0.7; }
+
+/* Video Grid */
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.videoCard {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+.videoCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  border-color: rgba(245,166,35,0.2);
+}
+
+.videoThumb {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6,6,15,0.35);
+  z-index: 1;
+  transition: background 0.3s;
+}
+
+.videoCard:hover .videoOverlay { background: rgba(6,6,15,0.15); }
+
+.playBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-fire), var(--ember));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgba(245,166,35,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.videoCard:hover .playBtn {
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 0 0 50px rgba(245,166,35,0.7);
+}
+
+.videoMeta { padding: 1.25rem 1.25rem 1.5rem; }
+
+.videoTitle {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--white-pure);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.videoChannel {
+  font-size: 0.75rem;
+  color: var(--gold-fire);
+  font-weight: 500;
+}
+
+/* Masonry Gallery */
+.masonry {
+  columns: 4 200px;
+  column-gap: 1rem;
+}
+
+.masonryItem {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 200px;
+  animation: masonryReveal 0.6s ease calc(var(--i) * 0.08s) both;
+  cursor: zoom-in;
+}
+
+.masonryItem:nth-child(3n) { height: 280px; }
+.masonryItem:nth-child(5n) { height: 240px; }
+
+.masonryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,15,0.9) 0%, transparent 50%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.masonryItem:hover .masonryOverlay { opacity: 1; }
+
+.masonryCaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  font-size: 0.75rem;
+  color: var(--white-muted);
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.masonryItem:hover .masonryCaption { opacity: 1; transform: translateY(0); }
+
+@keyframes masonryReveal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Ministers */
+.ministersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.ministerCard {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 380px;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s ease;
+}
+
+.ministerCard.hovered {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(245,166,35,0.3);
+}
+
+.ministerImg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s ease;
+}
+
+.ministerCard.hovered .ministerImg { transform: scale(1.06); }
+
+.ministerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,6,15,0.96) 0%, rgba(6,6,15,0.5) 50%, rgba(6,6,15,0.1) 100%);
+  z-index: 1;
+}
+
+.ministerContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.ministerName {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white-pure);
+}
+
+.ministerTitle {
+  font-size: 0.78rem;
+  color: var(--gold-fire);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.ministerQuote {
+  font-size: 0.85rem;
+  color: var(--white-muted);
+  font-style: italic;
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ministerQuote.quoteVisible {
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: var(--blur-lg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--white-pure);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 2;
+}
+.lightboxClose:hover { background: rgba(232,67,26,0.3); }
+
+.lightboxContent {
+  width: min(90vw, 960px);
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 100px rgba(0,0,0,0.8);
+}
+
+.youtubeFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .videoGrid { grid-template-columns: 1fr; }
+  .masonry { columns: 2 150px; }
+  .ministersGrid { grid-template-columns: 1fr; }
+  .ministerCard { height: 320px; }
+}

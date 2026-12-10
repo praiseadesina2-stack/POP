@@ -1,0 +1,389 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Background wrapper ─────────────────────────────── */
+.bgWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── Ken Burns slides ───────────────────────────────── */
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+  will-change: transform, opacity;
+}
+
+/* Each slide gets a slow zoom/pan animation when active */
+.slideActive {
+  opacity: 1;
+  animation: kenBurns 10s ease-out forwards;
+}
+
+@keyframes kenBurns {
+  0%   { transform: scale(1.08) translate(0%, 0%); }
+  100% { transform: scale(1.00) translate(-1%, -1%); }
+}
+
+/* Alternate pan direction for variety */
+.slide:nth-child(2).slideActive { animation-name: kenBurns2; }
+.slide:nth-child(3).slideActive { animation-name: kenBurns3; }
+.slide:nth-child(4).slideActive { animation-name: kenBurns4; }
+
+@keyframes kenBurns2 {
+  0%   { transform: scale(1.1) translate(1%, 0%); }
+  100% { transform: scale(1.0) translate(-1%, 1%); }
+}
+@keyframes kenBurns3 {
+  0%   { transform: scale(1.05) translate(-1%, 1%); }
+  100% { transform: scale(1.12) translate(0%, -1%); }
+}
+@keyframes kenBurns4 {
+  0%   { transform: scale(1.12) translate(0%, -1%); }
+  100% { transform: scale(1.04) translate(1%, 0%); }
+}
+
+/* ── YouTube video layer ─────────────────────────────── */
+/* Sits above the slides, fades in only once video is actively playing */
+.videoWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2s ease, visibility 2s ease;
+  pointer-events: none;
+}
+
+.videoWrap.videoVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Scale the 16:9 iframe to always fill the viewport, and scale up by 15% to crop out subtitles/logos at the edges */
+.ytFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Fill width: height = width * 9/16 */
+  width: 100vw;
+  height: 56.25vw;
+  /* Fill height: width = height * 16/9 */
+  min-height: 100vh;
+  min-width: 177.78vh;
+  /* Scale up heavily to push any stubborn YouTube UI overlays (titles, pause buttons) completely off-screen */
+  transform: translate(-50%, -50%) scale(1.3);
+  pointer-events: none;
+  border: none;
+}
+
+/* Gradient overlays — above slides */
+.gradient1 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6,6,15,0.75) 0%, rgba(6,6,15,0.3) 60%, transparent 100%);
+  z-index: 2;
+}
+
+.gradient2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(232,67,26,0.15) 0%, transparent 60%);
+  z-index: 3;
+}
+
+.vignetteBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, var(--bg-void) 0%, transparent 100%);
+  z-index: 4;
+}
+
+/* ── Particles ──────────────────────────────────────── */
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10%;
+  border-radius: 50%;
+  background: var(--gold-fire);
+  box-shadow: 0 0 12px var(--gold-fire), 0 0 25px var(--ember);
+  animation-name: floatUp;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(-60vh) scale(0.3); opacity: 0; }
+}
+
+/* ── Content ────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 12;
+  text-align: center;
+  padding: 0 clamp(1.5rem, 5vw, 6rem);
+  max-width: 1100px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+
+.content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Label */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-fire);
+  margin-bottom: 1.5rem;
+}
+
+.labelLine {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold-fire);
+  box-shadow: 0 0 8px var(--gold-fire);
+}
+
+/* Headline */
+.headline {
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 0.95;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+}
+
+.word {
+  display: block;
+  animation: wordReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.word:nth-child(1) { animation-delay: 0.3s; }
+.word:nth-child(2) { animation-delay: 0.5s; color: var(--white-pure); }
+.word:nth-child(3) { animation-delay: 0.7s; font-style: italic; }
+
+.wordFire {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-fire), var(--ember));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes wordReveal {
+  from { opacity: 0; transform: translateY(40px) skewY(3deg); }
+  to { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+/* Scripture card */
+.scripture {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  padding: 20px 30px;
+  background: rgba(245, 166, 35, 0.06);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.8s ease 1.1s both;
+}
+
+.scriptureText {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: var(--white-pure);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.scriptureRef {
+  font-size: 0.8rem;
+  color: var(--gold-fire);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  animation: fadeIn 0.8s ease 1.3s both;
+}
+
+.learnMore {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.learnMore:hover { color: var(--gold-fire); }
+
+/* ── Scroll Indicator ───────────────────────────────── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeIn 1s ease 2s both;
+  transition: opacity 0.3s;
+}
+
+.scrollIndicator span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+.scrollMouse {
+  width: 22px;
+  height: 34px;
+  border: 1px solid var(--white-dim);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding: 4px;
+}
+
+.scrollDot {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--gold-fire);
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(12px); opacity: 0.3; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Audio Toggle Button ─────────────────────────────── */
+.audioToggle {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(6, 6, 15, 0.6);
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  padding: 12px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  color: var(--white-pure);
+  font-family: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: fadeIn 1s ease 2.5s both;
+}
+
+.audioToggle:hover {
+  background: rgba(245, 166, 35, 0.15);
+  border-color: var(--gold-fire);
+  transform: translateY(-2px);
+}
+
+.audioBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.bar {
+  width: 3px;
+  background: var(--gold-fire);
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+
+/* Default state: bars are static or very small */
+.bar:nth-child(1) { height: 4px; }
+.bar:nth-child(2) { height: 8px; }
+.bar:nth-child(3) { height: 6px; }
+
+/* Playing state: animate the bars */
+.audioPlaying .bar {
+  animation: equalize 1s infinite alternate ease-in-out;
+}
+.audioPlaying .bar:nth-child(1) { animation-delay: 0.0s; }
+.audioPlaying .bar:nth-child(2) { animation-delay: 0.2s; }
+.audioPlaying .bar:nth-child(3) { animation-delay: 0.4s; }
+
+.audioPlaying {
+  border-color: var(--gold-fire);
+  box-shadow: 0 0 15px rgba(245, 166, 35, 0.2);
+}
+
+@keyframes equalize {
+  0% { height: 4px; }
+  100% { height: 14px; }
+}
+
+@media (max-width: 768px) {
+  .headline { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .scripture { padding: 16px 20px; }
+  .actions { gap: 1rem; }
+  .audioToggle {
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    font-size: 0.75rem;
+  }
+}
+

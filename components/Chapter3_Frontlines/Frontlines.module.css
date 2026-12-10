@@ -1,0 +1,215 @@
+.frontlines {
+  background: radial-gradient(ellipse at 80% 20%, rgba(232,67,26,0.08) 0%, transparent 60%),
+              var(--bg-deep);
+}
+
+.title {
+  margin-bottom: 0.5rem;
+  line-height: 1.05;
+}
+
+/* Split Layout */
+.split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin-top: 5rem;
+  align-items: stretch;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.panelImgWrap {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.panelOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15,15,32,1) 0%, rgba(15,15,32,0.4) 50%, transparent 100%);
+  z-index: 1;
+}
+
+.overlayBlue {
+  background: linear-gradient(135deg, rgba(232,67,26,0.2) 0%, transparent 50%),
+              linear-gradient(to top, rgba(15,15,32,1) 0%, rgba(15,15,32,0.4) 50%, transparent 100%);
+}
+
+.panelTag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  background: rgba(245,166,35,0.15);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--gold-fire);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.panelContent {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white-pure);
+}
+
+.panelText {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  line-height: 1.7;
+}
+
+.panelText strong { color: var(--white-pure); }
+
+/* Bullet List */
+.bulletList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--white-muted);
+  line-height: 1.5;
+}
+
+.bulletDot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-fire);
+  box-shadow: 0 0 8px var(--gold-fire);
+  margin-top: 7px;
+}
+
+/* Divider */
+.splitDivider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  gap: 1rem;
+}
+
+.dividerLine {
+  flex: 1;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--glass-border), transparent);
+}
+
+.dividerFlame {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 10px rgba(245,166,35,0.6));
+}
+
+/* Vision Board */
+.visionBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.visionCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(245, 166, 35, 0.04);
+  border: 1px solid rgba(245, 166, 35, 0.1);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  animation: cardSlideIn 0.5s ease calc(var(--i) * 0.1s) both;
+}
+
+.visionCard:hover {
+  background: rgba(245, 166, 35, 0.08);
+  border-color: rgba(245, 166, 35, 0.25);
+  transform: translateX(4px);
+}
+
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.visionIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(245,166,35,0.4));
+}
+
+.visionCardTitle {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gold-fire);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.2rem;
+}
+
+.visionCardDesc {
+  font-size: 0.8rem;
+  color: var(--white-muted);
+  line-height: 1.5;
+}
+
+/* CTA Row */
+.ctaRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 5rem;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .splitDivider {
+    flex-direction: row;
+    padding: 0;
+  }
+  .dividerLine {
+    flex: 1;
+    height: 1px;
+    width: auto;
+  }
+}
