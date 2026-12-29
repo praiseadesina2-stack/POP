@@ -16,13 +16,36 @@
 .brand {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 1.5rem;
+}
+
+.logoRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flame {
+  height: 54px;
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 16px rgba(245, 166, 35, 0.4));
+}
+
+.wordmark {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  color: var(--white-pure);
 }
 
 .scripture {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--white-muted);
   line-height: 1.7;
   border-left: 2px solid var(--gold-fire);
@@ -38,7 +61,6 @@
   font-weight: 600;
 }
 
-/* Links */
 .links {
   display: contents;
 }
@@ -59,13 +81,15 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.88rem;
   color: var(--white-muted);
   transition: color 0.2s;
 }
 .link:hover { color: var(--white-pure); }
 
-/* CTA */
 .ctaBlock {
   display: flex;
   flex-direction: column;
@@ -75,12 +99,11 @@
 
 .ctaText {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--white-pure);
   line-height: 1.5;
 }
 
-/* Bottom */
 .bottom {
   max-width: 1400px;
   margin: 0 auto;
@@ -88,7 +111,7 @@
 
 .dividerFire {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245,166,35,0.3), var(--ember), rgba(245,166,35,0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.3), var(--ember), rgba(245, 166, 35, 0.3), transparent);
   margin-bottom: 2rem;
 }
 

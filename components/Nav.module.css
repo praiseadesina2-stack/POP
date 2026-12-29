@@ -12,10 +12,10 @@
 }
 
 .nav.scrolled {
-  background: rgba(6, 6, 15, 0.85);
+  background: rgba(8, 6, 5, 0.92);
   backdrop-filter: var(--blur-lg);
   -webkit-backdrop-filter: var(--blur-lg);
-  box-shadow: 0 1px 0 var(--glass-border), 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 0 var(--glass-border), 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .inner {
@@ -29,9 +29,28 @@
 
 .logo {
   flex-shrink: 0;
-  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s, transform 0.3s;
 }
-.logo:hover { opacity: 0.85; }
+.logo:hover { opacity: 0.92; transform: scale(1.02); }
+
+.flame {
+  height: 52px;
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px rgba(245, 166, 35, 0.45));
+}
+
+.wordmark {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.96rem;
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  color: var(--white-pure);
+}
 
 .links {
   display: flex;
@@ -55,19 +74,20 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   background: linear-gradient(135deg, var(--gold-fire), var(--ember));
   color: #fff;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 10px 22px;
   border-radius: 40px;
   transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 0 20px rgba(245, 166, 35, 0.3);
+  box-shadow: 0 0 20px rgba(245, 166, 35, 0.35);
   margin-left: 0.5rem;
 }
-.ctaBtn:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(245, 166, 35, 0.5); }
+.ctaBtn:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(245, 166, 35, 0.55); }
 
 /* Hamburger */
 .hamburger {
@@ -96,7 +116,7 @@
 .mobileMenu {
   position: fixed;
   inset: 0;
-  background: rgba(6, 6, 15, 0.97);
+  background: rgba(6, 5, 5, 0.97);
   backdrop-filter: var(--blur-lg);
   display: flex;
   flex-direction: column;
@@ -120,7 +140,9 @@
 
 .mobileCta {
   margin-top: 1rem;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   background: linear-gradient(135deg, var(--gold-fire), var(--ember));
   color: #fff;
   font-weight: 700;
@@ -133,4 +155,5 @@
 @media (max-width: 900px) {
   .links, .ctaBtn { display: none; }
   .hamburger { display: flex; }
+  .flame { height: 44px; }
 }

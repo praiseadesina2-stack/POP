@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { Globe, Bus, BookOpen, HeartHandshake, Repeat, Flame, ArrowRight } from 'lucide-react';
 import { WHATSAPP_LINK } from '../../lib/data';
 import styles from './Frontlines.module.css';
 
@@ -11,10 +12,10 @@ const streetPoints = [
 ];
 
 const busVision = [
-  { icon: '🚌', title: 'Board the Bus', desc: 'Volunteers pay bus fares of passengers — a radical act of love.' },
-  { icon: '📖', title: 'Open the Word', desc: 'The journey becomes a pulpit. The gospel goes where the people are.' },
-  { icon: '🙌', title: 'Invite Response', desc: 'Passengers encounter the gospel in the most ordinary moments of their day.' },
-  { icon: '🔥', title: 'Repeat', desc: 'Every route. Every day. Until every person has heard the name of Jesus.' },
+  { Icon: Bus, title: 'Board the Bus', desc: 'Volunteers pay bus fares of passengers — a radical act of love.' },
+  { Icon: BookOpen, title: 'Open the Word', desc: 'The journey becomes a pulpit. The gospel goes where the people are.' },
+  { Icon: HeartHandshake, title: 'Invite Response', desc: 'Passengers encounter the gospel in the most ordinary moments of their day.' },
+  { Icon: Repeat, title: 'Repeat', desc: 'Every route. Every day. Until every person has heard the name of Jesus.' },
 ];
 
 export default function Frontlines() {
@@ -30,11 +31,11 @@ export default function Frontlines() {
         {/* Split Screen */}
         <div className={styles.split}>
           {/* Street Evangelism */}
-          <div className={styles.panel} id="street-panel">
+          <div className={`aura-card ${styles.panel}`} id="street-panel">
             <div className={styles.panelImgWrap}>
-              <Image src="/salvation.jpg" alt="Street evangelism — young man sharing the gospel" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+              <Image src="/salvation.jpg" alt="Street evangelism — praying with an okada rider" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
               <div className={styles.panelOverlay} />
-              <div className={styles.panelTag}>🌍 Street Evangelism</div>
+              <div className={`aura-chip ${styles.panelTag}`}><Globe size={13} aria-hidden="true" /> Street Evangelism</div>
             </div>
             <div className={styles.panelContent}>
               <h3 className={styles.panelTitle}>Jesus in the Streets</h3>
@@ -55,30 +56,29 @@ export default function Frontlines() {
           {/* Divider */}
           <div className={styles.splitDivider} aria-hidden="true">
             <div className={styles.dividerLine} />
-            <div className={styles.dividerFlame}>🔥</div>
+            <div className={`aura-icon ${styles.dividerFlame}`}><Flame size={20} strokeWidth={1.75} /></div>
             <div className={styles.dividerLine} />
           </div>
 
           {/* Bus Evangelism Vision */}
-          <div className={styles.panel} id="bus-panel">
+          <div className={`aura-card ${styles.panel}`} id="bus-panel">
             <div className={styles.panelImgWrap}>
-              <Image src="/all.jpg" alt="Community walking together — bus evangelism vision" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: 'center' }} />
-              <div className={`${styles.panelOverlay} ${styles.overlayBlue}`} />
-              <div className={styles.panelTag}>🚌 Vision: Bus Evangelism</div>
+              <Image src="/events/street-evangelism-bus.jpg" alt="Preaching with a megaphone beside a yellow danfo bus" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: 'center 88%' }} />
+              <div className={`${styles.panelOverlay} ${styles.overlayEmber}`} />
+              <div className={`aura-chip ${styles.panelTag}`}><Bus size={13} aria-hidden="true" /> Vision: Bus Evangelism</div>
             </div>
             <div className={styles.panelContent}>
               <h3 className={styles.panelTitle}>The Next Frontier</h3>
               <p className={styles.panelText}>
                 Our boldest vision yet: board public buses, pay the fares of every passenger, and preach the gospel for the entire journey. This is radical generosity meeting radical proclamation.
               </p>
-              {/* Vision Board Cards */}
               <div className={styles.visionBoard} role="list">
-                {busVision.map((item, i) => (
+                {busVision.map(({ Icon, title, desc }, i) => (
                   <div key={i} className={styles.visionCard} style={{ '--i': i }} role="listitem">
-                    <span className={styles.visionIcon} aria-hidden="true">{item.icon}</span>
+                    <span className={`aura-icon ${styles.visionIcon}`}><Icon size={18} strokeWidth={1.75} aria-hidden="true" /></span>
                     <div>
-                      <div className={styles.visionCardTitle}>{item.title}</div>
-                      <div className={styles.visionCardDesc}>{item.desc}</div>
+                      <div className={styles.visionCardTitle}>{title}</div>
+                      <div className={styles.visionCardDesc}>{desc}</div>
                     </div>
                   </div>
                 ))}
@@ -94,6 +94,7 @@ export default function Frontlines() {
           </p>
           <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn-cta" id="frontlines-join-btn">
             <span>Join the Frontlines</span>
+            <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
           </a>
         </div>
       </div>

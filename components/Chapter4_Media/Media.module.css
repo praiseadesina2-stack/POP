@@ -19,60 +19,62 @@
 
 .subTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
   font-weight: 700;
   color: var(--white-pure);
 }
 
 .channelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--gold-fire);
   letter-spacing: 0.05em;
   transition: opacity 0.2s;
 }
-.channelLink:hover { opacity: 0.7; }
+.channelLink:hover { opacity: 0.75; }
 
-/* Video Grid */
-.videoGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.videoCard {
+/* Featured Worship Video */
+.featured {
   width: 100%;
-  background: var(--bg-card);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   overflow: hidden;
+  border: none;
   cursor: pointer;
   text-align: left;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  position: relative;
+  color: inherit;
+  font-family: inherit;
+  padding: 0;
 }
 
-.videoCard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-  border-color: rgba(245,166,35,0.2);
-}
-
-.videoThumb {
+.featuredThumb {
   position: relative;
-  height: 180px;
+  min-height: 300px;
   overflow: hidden;
+}
+
+.featuredThumb img {
+  transition: transform 0.8s ease;
+}
+
+.featured:hover .featuredThumb img {
+  transform: scale(1.05);
 }
 
 .videoOverlay {
   position: absolute;
   inset: 0;
-  background: rgba(6,6,15,0.35);
+  background: radial-gradient(circle at center, rgba(10, 7, 5, 0.2) 0%, rgba(10, 7, 5, 0.65) 100%);
   z-index: 1;
-  transition: background 0.3s;
+  transition: opacity 0.3s ease;
 }
 
-.videoCard:hover .videoOverlay { background: rgba(6,6,15,0.15); }
+.featured:hover .videoOverlay {
+  opacity: 0.75;
+}
 
 .playBtn {
   position: absolute;
@@ -80,36 +82,131 @@
   left: 50%;
   transform: translate(-50%, -50%) scale(1);
   z-index: 2;
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold-fire), var(--ember));
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 30px rgba(245,166,35,0.5);
+  padding-left: 3px;
+  box-shadow: 0 0 36px rgba(245, 166, 35, 0.45);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.videoCard:hover .playBtn {
-  transform: translate(-50%, -50%) scale(1.15);
-  box-shadow: 0 0 50px rgba(245,166,35,0.7);
+.featured:hover .playBtn {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 54px rgba(245, 166, 35, 0.7);
 }
 
-.videoMeta { padding: 1.25rem 1.25rem 1.5rem; }
+.featuredMeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+}
 
-.videoTitle {
-  font-weight: 600;
-  font-size: 0.9rem;
+.featuredTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 700;
   color: var(--white-pure);
-  margin-bottom: 0.4rem;
-  line-height: 1.4;
+  line-height: 1.2;
 }
 
-.videoChannel {
-  font-size: 0.75rem;
+.featuredText {
+  font-size: 0.92rem;
+  color: var(--white-muted);
+  line-height: 1.65;
+}
+
+/* Teaching Meetings Grid */
+.teachingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.teachingCard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  padding: 0;
+  animation: masonryReveal 0.6s ease calc(var(--i) * 0.06s) both;
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0b0807;
+}
+
+.poster img {
+  transition: transform 0.8s ease;
+}
+
+.teachingCard:hover .poster img {
+  transform: scale(1.05);
+}
+
+.posterShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 8, 7, 0.9) 0%, rgba(11, 8, 7, 0.15) 38%, transparent 70%);
+  z-index: 1;
+}
+
+.teachingMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem 1.35rem;
+  flex: 1;
+}
+
+.teachingTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white-pure);
+  line-height: 1.25;
+}
+
+.teachingSub {
+  font-size: 0.8rem;
+  color: var(--gold-bright);
+  line-height: 1.4;
+  margin-bottom: 0.35rem;
+}
+
+.teachingRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  font-size: 0.76rem;
+  color: var(--white-muted);
+}
+
+.teachingRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.teachingRow svg {
   color: var(--gold-fire);
-  font-weight: 500;
+  flex-shrink: 0;
 }
 
 /* Masonry Gallery */
@@ -122,20 +219,28 @@
   position: relative;
   break-inside: avoid;
   margin-bottom: 1rem;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  height: 200px;
+  height: 210px;
+  box-shadow: inset 0 0 0 1px rgba(245, 166, 35, 0.14), 0 12px 30px rgba(0, 0, 0, 0.35);
   animation: masonryReveal 0.6s ease calc(var(--i) * 0.08s) both;
-  cursor: zoom-in;
 }
 
-.masonryItem:nth-child(3n) { height: 280px; }
-.masonryItem:nth-child(5n) { height: 240px; }
+.masonryItem img {
+  transition: transform 0.7s ease;
+}
+
+.masonryItem:hover img {
+  transform: scale(1.06);
+}
+
+.masonryItem:nth-child(3n) { height: 290px; }
+.masonryItem:nth-child(5n) { height: 250px; }
 
 .masonryOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(6,6,15,0.9) 0%, transparent 50%);
+  background: linear-gradient(to top, rgba(10, 7, 5, 0.92) 0%, rgba(10, 7, 5, 0.25) 50%, transparent 100%);
   z-index: 1;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -149,8 +254,8 @@
   left: 12px;
   right: 12px;
   z-index: 2;
-  font-size: 0.75rem;
-  color: var(--white-muted);
+  font-size: 0.78rem;
+  color: var(--white-pure);
   line-height: 1.4;
   opacity: 0;
   transform: translateY(6px);
@@ -160,44 +265,46 @@
 .masonryItem:hover .masonryCaption { opacity: 1; transform: translateY(0); }
 
 @keyframes masonryReveal {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
 }
 
-/* Ministers */
+/* Guest Ministers */
 .ministersGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
 }
 
 .ministerCard {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  height: 380px;
-  cursor: pointer;
-  border: 1px solid var(--glass-border);
-  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s ease;
-}
-
-.ministerCard.hovered {
-  transform: scale(1.03) translateY(-4px);
-  box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(245,166,35,0.3);
+  height: 400px;
 }
 
 .ministerImg {
   position: absolute;
   inset: 0;
-  transition: transform 0.6s ease;
 }
 
-.ministerCard.hovered .ministerImg { transform: scale(1.06); }
+.ministerImg img {
+  transition: transform 0.7s ease;
+}
+
+.ministerCard:hover .ministerImg img {
+  transform: scale(1.05);
+}
 
 .ministerOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(6,6,15,0.96) 0%, rgba(6,6,15,0.5) 50%, rgba(6,6,15,0.1) 100%);
+  background: linear-gradient(
+    to top,
+    rgba(9, 6, 5, 0.98) 0%,
+    rgba(9, 6, 5, 0.72) 42%,
+    rgba(9, 6, 5, 0.12) 100%
+  );
   z-index: 1;
 }
 
@@ -207,82 +314,102 @@
   left: 0;
   right: 0;
   z-index: 2;
-  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.5rem;
 }
 
 .ministerName {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--white-pure);
+  line-height: 1.15;
+  margin-top: 0.25rem;
 }
 
 .ministerTitle {
-  font-size: 0.78rem;
-  color: var(--gold-fire);
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 600;
-  margin: 0.5rem 0;
 }
 
-.ministerQuote {
-  font-size: 0.85rem;
+.ministerSession {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.82rem;
   color: var(--white-muted);
-  font-style: italic;
-  line-height: 1.6;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+  line-height: 1.45;
+  margin-top: 0.2rem;
 }
 
-.ministerQuote.quoteVisible {
-  max-height: 120px;
-  opacity: 1;
-  transform: translateY(0);
+.ministerSession svg {
+  color: var(--gold-fire);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 /* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.92);
-  backdrop-filter: var(--blur-lg);
+  background: rgba(6, 4, 3, 0.94);
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fadeIn 0.3s ease;
+  padding: 2rem;
+  animation: fadeIn 0.25s ease;
 }
 
 .lightboxClose {
   position: absolute;
   top: 24px;
   right: 24px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
+  background: rgba(20, 14, 10, 0.9);
+  border: 1px solid rgba(245, 166, 35, 0.35);
   color: var(--white-pure);
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  font-size: 1.1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
   z-index: 2;
 }
-.lightboxClose:hover { background: rgba(232,67,26,0.3); }
+.lightboxClose:hover {
+  background: rgba(232, 67, 26, 0.35);
+  border-color: var(--gold-bright);
+}
 
 .lightboxContent {
   width: min(90vw, 960px);
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 0 100px rgba(0,0,0,0.8);
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 166, 35, 0.2);
+}
+
+.posterLightbox {
+  max-width: min(92vw, 560px);
+  max-height: 88vh;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 166, 35, 0.25);
+}
+
+.posterFull {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 88vh;
+  object-fit: contain;
 }
 
 .youtubeFrame {
@@ -296,9 +423,14 @@
   to { opacity: 1; }
 }
 
+@media (max-width: 900px) {
+  .featured { grid-template-columns: 1fr; }
+  .featuredThumb { min-height: 240px; }
+}
+
 @media (max-width: 768px) {
-  .videoGrid { grid-template-columns: 1fr; }
   .masonry { columns: 2 150px; }
+  .teachingGrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .ministersGrid { grid-template-columns: 1fr; }
-  .ministerCard { height: 320px; }
+  .ministerCard { height: 340px; }
 }

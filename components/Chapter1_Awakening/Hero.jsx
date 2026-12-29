@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { ArrowRight, ArrowDown } from 'lucide-react';
 import { WHATSAPP_LINK } from '../../lib/data';
 import styles from './Hero.module.css';
 
 const SCRIPTURE = '"This is the generation of them that seek him, That seek thy face, O Jacob. Selah."';
-const SCRIPTURE_REF = '— Psalm 24:6 🤍';
+const SCRIPTURE_REF = 'Psalm 24:6';
 
 // Real Place of Pentecost video — standard embeddable YouTube video
 const YT_VIDEO_ID = '7pgBrNcvlgc'; // "Min Olojo Mofiyin Live at the New wine 2026"
@@ -14,8 +15,8 @@ const YT_VIDEO_ID = '7pgBrNcvlgc'; // "Min Olojo Mofiyin Live at the New wine 20
 const BG_IMAGES = [
   { src: '/all.jpg', pos: 'center top' },
   { src: '/salvation.jpg', pos: 'center center' },
-  { src: '/praise.jpg', pos: 'center center' },
-  { src: '/608730316_17998334033852346_8676876878279396284_n.jpg', pos: 'center center' },
+  { src: '/607273933_17998334042852346_8240175330017151757_n.jpg', pos: 'center center' },
+  { src: '/gifts.jpg', pos: 'center center' },
 ];
 
 const SLIDE_DURATION = 5000;
@@ -50,14 +51,14 @@ export default function Hero() {
     // Global interaction listener to bypass browser autoplay blocks
     const handleFirstInteraction = () => {
       if (isAudioPlaying && audioRef.current && audioRef.current.paused) {
-        audioRef.current.play().catch(() => {});
+        audioRef.current.play().catch(() => { });
       }
     };
-    
+
     window.addEventListener('click', handleFirstInteraction, { once: true });
     window.addEventListener('touchstart', handleFirstInteraction, { once: true });
     window.addEventListener('keydown', handleFirstInteraction, { once: true });
-    
+
     setLoaded(true);
 
     // Generate truly random fire particles
@@ -92,7 +93,7 @@ export default function Hero() {
       if (ytPlayerRef.current) {
         try {
           ytPlayerRef.current.destroy();
-        } catch {}
+        } catch { }
         ytPlayerRef.current = null;
       }
       if (ytContainerRef.current) {
@@ -131,7 +132,7 @@ export default function Hero() {
             try {
               e.target.mute();
               e.target.playVideo();
-            } catch {}
+            } catch { }
           },
           onStateChange: (e) => {
             if (cancelled) return;
@@ -249,30 +250,30 @@ export default function Hero() {
       {/* Fire particles - truly randomized */}
       <div className={styles.particles} aria-hidden="true">
         {particles.map((p) => (
-          <span 
-            key={p.id} 
-            className={styles.particle} 
-            style={{ 
+          <span
+            key={p.id}
+            className={styles.particle}
+            style={{
               left: `${p.left}%`,
               width: `${p.size}px`,
               height: `${p.size}px`,
               animationDuration: `${p.duration}s`,
               animationDelay: `${p.delay}s`
-            }} 
+            }}
           />
         ))}
       </div>
 
       {/* Native HTML5 Audio Player */}
-      <audio 
+      <audio
         ref={audioRef}
-        src="/chant.mp3" 
-        loop 
+        src="/chant.mp3"
+        loop
         preload="auto"
       />
 
       {/* Audio Toggle Button */}
-      <button 
+      <button
         className={`${styles.audioToggle} ${isAudioPlaying ? styles.audioPlaying : ''}`}
         onClick={() => setIsAudioPlaying(!isAudioPlaying)}
         aria-label="Toggle spiritual sound"
@@ -287,7 +288,7 @@ export default function Hero() {
         </span>
       </button>
 
-      {/* Content */}
+      {/* Content — dramatic centered layout matching webpop.vercel.app */}
       <div className={`${styles.content} ${loaded ? styles.visible : ''}`} style={parallaxStyle}>
         <h1 className={`${styles.headline} text-display`}>
           <span className={`${styles.word} gradient-fire`}>A Generation</span>
@@ -310,12 +311,10 @@ export default function Hero() {
             aria-label="Join the Place of Pentecost WhatsApp community"
           >
             <span>Join the Movement</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
+            <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
           </a>
           <a href="#dna" className={styles.learnMore}>
-            Discover our story ↓
+            Discover our story <ArrowDown size={15} aria-hidden="true" />
           </a>
         </div>
       </div>

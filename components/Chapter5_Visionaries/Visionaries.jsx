@@ -1,6 +1,8 @@
 'use client';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
+import { Flame } from 'lucide-react';
+import Icon from '../Icon';
 import { visionaries, WHATSAPP_LINK } from '../../lib/data';
 import styles from './Visionaries.module.css';
 
@@ -15,8 +17,8 @@ function VisionaryCard({ person }) {
     const rect = card.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const x = ((e.clientX - cx) / (rect.width / 2)) * 8;
-    const y = -((e.clientY - cy) / (rect.height / 2)) * 8;
+    const x = ((e.clientX - cx) / (rect.width / 2)) * 6;
+    const y = -((e.clientY - cy) / (rect.height / 2)) * 6;
     setTilt({ x, y });
   };
 
@@ -28,32 +30,37 @@ function VisionaryCard({ person }) {
   return (
     <article
       ref={cardRef}
-      className={`${styles.card} ${hovering ? styles.cardHovered : ''}`}
+      className={`aura-card ${styles.card} ${person.featured ? styles.featured : ''} ${hovering ? styles.cardHovered : ''}`}
       onMouseMove={onMouseMove}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={onMouseLeave}
       style={{
-        transform: `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
-        transition: hovering ? 'transform 0.05s ease' : 'transform 0.5s cubic-bezier(0.4,0,0.2,1)',
+        transform: `perspective(1000px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
+        transition: hovering ? 'transform 0.08s ease' : 'transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1)',
       }}
       aria-label={`${person.name} — ${person.role}`}
     >
       {/* Portrait */}
       <div className={styles.portrait}>
-        <Image src={person.image} alt={`Portrait of ${person.name}`} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
+        <Image
+          src={person.image}
+          alt={`Portrait of ${person.name}`}
+          fill
+          sizes={person.featured ? '(max-width: 900px) 100vw, 38vw' : '(max-width: 900px) 100vw, 30vw'}
+          style={{ objectFit: 'cover', objectPosition: 'center top' }}
+        />
         <div className={styles.portraitOverlay} />
-        <div className={styles.glow} aria-hidden="true" />
       </div>
 
       {/* Content */}
       <div className={styles.content}>
-        <div className={styles.roleChip}>{person.emoji} {person.role}</div>
+        <div className={`aura-chip ${person.featured ? styles.founderChip : ''}`}>
+          <Icon name={person.icon} size={13} />
+          {person.role}
+        </div>
         <h3 className={styles.name}>{person.name}</h3>
         <p className={styles.bio}>{person.bio}</p>
       </div>
-
-      {/* Border glow */}
-      <div className={styles.borderGlow} aria-hidden="true" />
     </article>
   );
 }
@@ -75,22 +82,23 @@ export default function Visionaries() {
           </p>
         </div>
 
+        {/* Flank (Co-Lead) — Center Elevated (Founder) — Flank (Co-Lead) */}
         <div className={styles.grid} role="list">
           {visionaries.map((person) => (
-            <div key={person.id} role="listitem">
+            <div key={person.id} role="listitem" className={person.featured ? styles.featuredSlot : styles.flankSlot}>
               <VisionaryCard person={person} />
             </div>
           ))}
         </div>
 
         {/* Join CTA */}
-        <div className={styles.joinBlock}>
+        <div className={`aura-card ${styles.joinBlock}`}>
           <div className={styles.joinText}>
             <h3 className={`text-display ${styles.joinTitle}`}>
               Your story belongs<br />in this movement.
             </h3>
             <p className="text-sub">
-              600+ young people are already walking this path. The seat next to them is yours.
+              800+ young people are already walking this path. The seat next to them is yours.
             </p>
           </div>
           <a
@@ -101,7 +109,8 @@ export default function Visionaries() {
             id="visionaries-join-btn"
             aria-label="Join the Place of Pentecost movement on WhatsApp"
           >
-            <span>Join the Movement 🔥</span>
+            <Flame size={18} strokeWidth={2.2} aria-hidden="true" />
+            <span>Join the Movement</span>
           </a>
         </div>
       </div>

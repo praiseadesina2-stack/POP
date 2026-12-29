@@ -29,21 +29,16 @@
 }
 
 .statCard {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
   padding: 2rem 1.5rem;
   text-align: center;
-  backdrop-filter: var(--blur-sm);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
   animation: statReveal 0.6s ease var(--delay) both;
 }
 
-.statCard:hover {
-  transform: translateY(-6px);
-  border-color: rgba(245, 166, 35, 0.3);
-  box-shadow: 0 20px 60px rgba(245, 166, 35, 0.08);
-}
+.statIcon { margin-bottom: 0.25rem; }
 
 .statNumber {
   font-family: var(--font-display);
@@ -54,7 +49,6 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   line-height: 1;
-  margin-bottom: 0.5rem;
 }
 
 .statLabel {
@@ -87,6 +81,15 @@
   color: var(--white-muted);
 }
 
+.timelineTitle,
+.dragHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timelineTitle svg { color: var(--gold-fire); }
+
 .dragHint {
   color: var(--gold-fire);
   font-weight: 600;
@@ -114,62 +117,40 @@
 
 .timelineCard {
   flex: 0 0 340px;
-  background: var(--bg-card);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
   pointer-events: none;
 }
 
 .timeline:not(:active) .timelineCard { pointer-events: auto; }
 
-.timelineCard:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 166, 35, 0.2);
-}
+.timelineCard:hover .cardImgWrap img { transform: scale(1.06); }
 
 .cardImgWrap {
   position: relative;
-  height: 220px;
+  height: 240px;
   overflow: hidden;
+  border-radius: 20px 20px 0 0;
 }
+
+.cardImgWrap img { transition: transform 0.8s ease; }
 
 .cardImgOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10,10,24,0.8) 0%, transparent 60%);
+  background: linear-gradient(to top, #0b0807 0%, rgba(11, 8, 7, 0.35) 45%, transparent 75%);
   z-index: 1;
 }
 
 .cardYear {
   position: absolute;
   top: 16px;
-  right: 16px;
+  left: 16px;
   z-index: 2;
-  background: rgba(245, 166, 35, 0.15);
-  border: 1px solid rgba(245, 166, 35, 0.3);
-  color: var(--gold-fire);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 20px;
-  backdrop-filter: blur(4px);
 }
 
 .cardBody {
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem 1.75rem;
   position: relative;
-}
-
-.cardDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold-fire);
-  box-shadow: 0 0 12px var(--gold-fire);
-  margin-bottom: 0.75rem;
 }
 
 .cardTitle {
