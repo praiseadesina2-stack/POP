@@ -28,37 +28,78 @@ export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
-  // Default to true for autoplay
-  const [isAudioPlaying, setIsAudioPlaying] = useState(true);
+  // Attempt autoplay immediately on load; user can click to stop anytime
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const userStoppedRef = useRef(false);
   const [particles, setParticles] = useState([]);
   const [videoReady, setVideoReady] = useState(false);
   const ytContainerRef = useRef(null);
   const ytPlayerRef = useRef(null);
 
   useEffect(() => {
-    if (audioRef.current) {
-      if (isAudioPlaying) {
-        audioRef.current.play().catch(e => {
-          console.log("Autoplay blocked by browser. Awaiting interaction...");
-        });
-      } else {
-        audioRef.current.pause();
-      }
-    }
-  }, [isAudioPlaying]);
+    const audio = audioRef.current;
+    if (!audio) return;
 
-  useEffect(() => {
-    // Global interaction listener to bypass browser autoplay blocks
-    const handleFirstInteraction = () => {
-      if (isAudioPlaying && audioRef.current && audioRef.current.paused) {
-        audioRef.current.play().catch(() => { });
+    let unlocked = false;
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', tryPlay, true);
+      window.removeEventListener('click', tryPlay, true);
+      window.removeEventListener('touchstart', tryPlay, true);
+      window.removeEventListener('keydown', tryPlay, true);
+    };
+
+    const tryPlay = (e) => {
+      if (e?.target?.closest?.('[data-audio-toggle]')) return;
+      if (unlocked || userStoppedRef.current || !audioRef.current) return;
+      const playPromise = audioRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            unlocked = true;
+            setIsAudioPlaying(true);
+            removeUnlockListeners();
+          })
+          .catch(() => {
+            // Browser blocked autoplay before first gesture — keep listeners active
+          });
       }
     };
 
-    window.addEventListener('click', handleFirstInteraction, { once: true });
-    window.addEventListener('touchstart', handleFirstInteraction, { once: true });
-    window.addEventListener('keydown', handleFirstInteraction, { once: true });
+    // Try immediately on mount and again once audio data is buffered
+    tryPlay();
+    audio.addEventListener('canplay', tryPlay, { once: true });
 
+    // Start immediately on the very first user gesture anywhere if browser blocked initial autoplay
+    window.addEventListener('pointerdown', tryPlay, { capture: true, passive: true });
+    window.addEventListener('click', tryPlay, { capture: true, passive: true });
+    window.addEventListener('touchstart', tryPlay, { capture: true, passive: true });
+    window.addEventListener('keydown', tryPlay, { capture: true, passive: true });
+
+    return () => {
+      audio.removeEventListener('canplay', tryPlay);
+      removeUnlockListeners();
+    };
+  }, []);
+
+  const toggleAudio = (e) => {
+    e.stopPropagation();
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      userStoppedRef.current = true;
+      audio.pause();
+      setIsAudioPlaying(false);
+    } else {
+      userStoppedRef.current = false;
+      audio.play()
+        .then(() => setIsAudioPlaying(true))
+        .catch(() => setIsAudioPlaying(false));
+    }
+  };
+
+  useEffect(() => {
     setLoaded(true);
 
     // Generate truly random fire particles
@@ -268,15 +309,20 @@ export default function Hero() {
       <audio
         ref={audioRef}
         src="/chant.mp3"
+        autoPlay
         loop
         preload="auto"
+        onPlay={() => setIsAudioPlaying(true)}
+        onPause={() => setIsAudioPlaying(false)}
       />
 
       {/* Audio Toggle Button */}
       <button
+        type="button"
+        data-audio-toggle="true"
         className={`${styles.audioToggle} ${isAudioPlaying ? styles.audioPlaying : ''}`}
-        onClick={() => setIsAudioPlaying(!isAudioPlaying)}
-        aria-label="Toggle spiritual sound"
+        onClick={toggleAudio}
+        aria-label={isAudioPlaying ? 'Stop spiritual sound' : 'Play spiritual sound'}
       >
         <div className={styles.audioBars}>
           <span className={styles.bar}></span>
@@ -284,7 +330,7 @@ export default function Hero() {
           <span className={styles.bar}></span>
         </div>
         <span className={styles.audioText}>
-          {isAudioPlaying ? 'Sound of Revival ON' : 'Play Sound of Revival'}
+          {isAudioPlaying ? 'Sound of Revival ON · Stop' : 'Play Sound of Revival'}
         </span>
       </button>
 
