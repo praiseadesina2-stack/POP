@@ -44,7 +44,7 @@ export default function ComingSoon() {
                 onClick={() => setPreview(ev)}
                 aria-label={`View full flyer for ${ev.title}`}
               >
-                <Image
+                <Image loading="eager"
                   src={ev.image}
                   alt={ev.title}
                   fill
@@ -97,7 +97,7 @@ export default function ComingSoon() {
             <X size={20} aria-hidden="true" />
           </button>
           <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
-            <Image
+            <Image loading="eager"
               src={preview.image}
               alt={preview.title}
               width={1024}

@@ -14,7 +14,7 @@ function TeachingCard({ item, onOpen, index }) {
       style={{ '--i': index }}
     >
       <div className={styles.poster}>
-        <Image src={item.image} alt={`${item.title} — ${item.minister}`} fill sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 25vw" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
+        <Image loading="eager" src={item.image} alt={`${item.title} — ${item.minister}`} fill sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 25vw" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
         <div className={styles.posterShade} />
       </div>
       <div className={styles.teachingMeta}>
@@ -36,7 +36,7 @@ function GuestMinisterCard({ minister }) {
   return (
     <article className={`aura-card ${styles.ministerCard}`} aria-label={`Guest minister: ${minister.name}`}>
       <div className={styles.ministerImg}>
-        <Image src={minister.image} alt={minister.name} fill sizes="(max-width: 768px) 100vw, 25vw" style={{ objectFit: 'cover', objectPosition: minister.pos }} />
+        <Image loading="eager" src={minister.image} alt={minister.name} fill sizes="(max-width: 768px) 100vw, 25vw" style={{ objectFit: 'cover', objectPosition: minister.pos }} />
         <div className={styles.ministerOverlay} />
       </div>
       <div className={styles.ministerContent}>
@@ -85,7 +85,7 @@ export default function Media() {
             id="featured-video"
           >
             <div className={styles.featuredThumb}>
-              <Image src={featuredVideo.thumbnail} alt={featuredVideo.title} fill sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover' }} />
+              <Image loading="eager" src={featuredVideo.thumbnail} alt={featuredVideo.title} fill sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover' }} />
               <div className={styles.videoOverlay} />
               <span className={styles.playBtn} aria-hidden="true"><Play size={26} fill="currentColor" /></span>
             </div>
@@ -117,7 +117,7 @@ export default function Media() {
           <div className={styles.masonry} role="list" aria-label="Photo gallery">
             {galleryImages.map((img, i) => (
               <div key={i} className={styles.masonryItem} style={{ '--i': i }} role="listitem">
-                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
+                <Image loading="eager" src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
                 <div className={styles.masonryOverlay} />
                 <p className={styles.masonryCaption}>{img.alt}</p>
               </div>
@@ -163,7 +163,7 @@ export default function Media() {
             </div>
           ) : (
             <div className={styles.posterLightbox} onClick={(e) => e.stopPropagation()}>
-              <Image src={active.item.image} alt={`${active.item.title} — ${active.item.minister}`} width={1024} height={1280} sizes="(max-width: 700px) 92vw, 560px" className={styles.posterFull} />
+              <Image loading="eager" src={active.item.image} alt={`${active.item.title} — ${active.item.minister}`} width={1024} height={1280} sizes="(max-width: 700px) 92vw, 560px" className={styles.posterFull} />
             </div>
           )}
         </div>

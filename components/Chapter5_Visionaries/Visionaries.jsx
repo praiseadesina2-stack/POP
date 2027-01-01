@@ -42,7 +42,7 @@ function VisionaryCard({ person }) {
     >
       {/* Portrait */}
       <div className={styles.portrait}>
-        <Image
+        <Image loading="eager"
           src={person.image}
           alt={`Portrait of ${person.name}`}
           fill

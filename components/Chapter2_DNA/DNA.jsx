@@ -123,7 +123,7 @@ export default function DNA() {
           {timelineItems.map((item, i) => (
             <div key={i} className={`aura-card ${styles.timelineCard}`} role="listitem">
               <div className={styles.cardImgWrap}>
-                <Image src={item.image} alt={item.label} fill sizes="(max-width: 900px) 280px, 340px" style={{ objectFit: 'cover' }} />
+                <Image loading="eager" src={item.image} alt={item.label} fill sizes="(max-width: 900px) 280px, 340px" style={{ objectFit: 'cover' }} />
                 <div className={styles.cardImgOverlay} />
                 <span className={`aura-chip ${styles.cardYear}`}><Icon name={item.icon} size={13} />{item.tag}</span>
               </div>

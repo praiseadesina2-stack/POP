@@ -33,7 +33,7 @@ export default function Frontlines() {
           {/* Street Evangelism */}
           <div className={`aura-card ${styles.panel}`} id="street-panel">
             <div className={styles.panelImgWrap}>
-              <Image src="/salvation.jpg" alt="Street evangelism — praying with an okada rider" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+              <Image loading="eager" src="/salvation.jpg" alt="Street evangelism — praying with an okada rider" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
               <div className={styles.panelOverlay} />
               <div className={`aura-chip ${styles.panelTag}`}><Globe size={13} aria-hidden="true" /> Street Evangelism</div>
             </div>
@@ -63,7 +63,7 @@ export default function Frontlines() {
           {/* Bus Evangelism Vision */}
           <div className={`aura-card ${styles.panel}`} id="bus-panel">
             <div className={styles.panelImgWrap}>
-              <Image src="/events/street-evangelism-bus.jpg" alt="Preaching with a megaphone beside a yellow danfo bus" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: 'center 88%' }} />
+              <Image loading="eager" src="/events/street-evangelism-bus.jpg" alt="Preaching with a megaphone beside a yellow danfo bus" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: 'center 88%' }} />
               <div className={`${styles.panelOverlay} ${styles.overlayEmber}`} />
               <div className={`aura-chip ${styles.panelTag}`}><Bus size={13} aria-hidden="true" /> Vision: Bus Evangelism</div>
             </div>
